@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/isologotipo-coral.svg'
+import logoCream from '../assets/isologotipo-cream.svg'
+import { requestDiagnostic, type DiagnosticState } from '../lib/diagnostic'
 import { LOGIN_URL, SOLUTIONS_LINK, profiles, solutions } from '../data/catalog'
 import { Lockup, StatusBadge } from './ui'
 
@@ -9,9 +11,11 @@ type Menu = 'soluciones' | 'perfiles' | null
 const task = 'flex items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-2 text-sm font-semibold transition-colors duration-150'
 const taskIdle = 'border-transparent text-ink/70 hover:border-ink/20 hover:bg-cream-light hover:text-ink'
 const taskCurrent = 'border-ink/20 bg-cream-light text-ink'
+// Sobre el hero oscuro del inicio, antes de hacer scroll.
+const taskIdleDark = 'border-transparent text-cream/75 hover:border-cream/20 hover:bg-cream/5 hover:text-cream'
 
-function taskClass(current: boolean) {
-  return `${task} ${current ? taskCurrent : taskIdle}`
+function taskClass(current: boolean, dark = false) {
+  return `${task} ${current ? taskCurrent : dark ? taskIdleDark : taskIdle}`
 }
 
 function Caret({ open }: { open: boolean }) {
@@ -58,6 +62,14 @@ export default function Navbar() {
   const [menu, setMenu] = useState<Menu>(null)
   const headerRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+
+  const openDiagnostic = () => {
+    setMenu(null)
+    setMobileOpen(false)
+    if (pathname === '/') requestDiagnostic()
+    else navigate('/', { state: { openDiagnostic: true } satisfies DiagnosticState })
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -88,6 +100,7 @@ export default function Navbar() {
 
   const toggle = (next: Menu) => setMenu((current) => (current === next ? null : next))
   const solid = scrolled || menu !== null || mobileOpen
+  const dark = pathname === '/' && !solid
 
   return (
     <header
@@ -106,7 +119,7 @@ export default function Navbar() {
     >
       <div className="container flex items-center justify-between py-3">
         <Link to="/" aria-label="Proocess - Inicio" className="flex shrink-0 items-center">
-          <img src={logo} alt="Proocess" className="h-9 w-auto" />
+          <img src={dark ? logoCream : logo} alt="Proocess" className="h-9 w-auto" />
         </Link>
 
         {/* Desktop */}
@@ -115,7 +128,7 @@ export default function Navbar() {
             type="button"
             aria-expanded={menu === 'soluciones'}
             onClick={() => toggle('soluciones')}
-            className={taskClass(menu === 'soluciones' || pathname.startsWith('/soluciones'))}
+            className={taskClass(menu === 'soluciones' || pathname.startsWith('/soluciones'), dark)}
           >
             Soluciones <Caret open={menu === 'soluciones'} />
           </button>
@@ -123,25 +136,29 @@ export default function Navbar() {
             type="button"
             aria-expanded={menu === 'perfiles'}
             onClick={() => toggle('perfiles')}
-            className={taskClass(menu === 'perfiles' || pathname.startsWith('/para-quien'))}
+            className={taskClass(menu === 'perfiles' || pathname.startsWith('/para-quien'), dark)}
           >
             Para quién <Caret open={menu === 'perfiles'} />
           </button>
-          <Link to="/empresa" className={taskClass(pathname === '/empresa')}>Empresa</Link>
-          <a href={LOGIN_URL} className={taskClass(false)}>Ingresar</a>
+          <Link to="/empresa" className={taskClass(pathname === '/empresa', dark)}>Empresa</Link>
+          <a href={LOGIN_URL} className={taskClass(false, dark)}>Ingresar</a>
+          <button type="button" onClick={openDiagnostic} className="btn btn-primary btn-sm ml-2">Diagnóstico gratis</button>
         </nav>
 
-        {/* Botón de menú — mobile */}
+        {/* Botón y menú — mobile */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <button type="button" onClick={openDiagnostic} className="btn btn-primary btn-sm hidden whitespace-nowrap min-[460px]:inline-flex">Diagnóstico gratis</button>
         <button
           type="button"
-          className="relative h-10 w-10 shrink-0 rounded-md border border-ink/15 bg-cream-light lg:hidden"
+          className={`relative h-10 w-10 shrink-0 rounded-md border ${dark ? 'border-cream/20 bg-cream/5' : 'border-ink/15 bg-cream-light'}`}
           aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          <span className={`absolute left-[10px] top-1/2 h-[1.5px] w-[18px] bg-ink transition-transform duration-200 motion-reduce:transition-none ${mobileOpen ? 'rotate-45' : '-translate-y-[4px]'}`} />
-          <span className={`absolute left-[10px] top-1/2 h-[1.5px] w-[18px] bg-ink transition-transform duration-200 motion-reduce:transition-none ${mobileOpen ? '-rotate-45' : 'translate-y-[4px]'}`} />
+          <span className={`absolute left-[10px] top-1/2 h-[1.5px] w-[18px] ${dark ? 'bg-cream' : 'bg-ink'} transition-transform duration-200 motion-reduce:transition-none ${mobileOpen ? 'rotate-45' : '-translate-y-[4px]'}`} />
+          <span className={`absolute left-[10px] top-1/2 h-[1.5px] w-[18px] ${dark ? 'bg-cream' : 'bg-ink'} transition-transform duration-200 motion-reduce:transition-none ${mobileOpen ? '-rotate-45' : 'translate-y-[4px]'}`} />
         </button>
+        </div>
       </div>
 
       {/* Paneles — desktop */}
@@ -196,6 +213,7 @@ export default function Navbar() {
             <div className="my-3 border-t border-ink/10" />
             <Link to="/empresa" className={mobileItem}>Empresa</Link>
             <a href={LOGIN_URL} className={mobileItem}>Ingresar</a>
+            <button type="button" onClick={openDiagnostic} className="btn btn-primary mt-3 w-full">Diagnóstico gratis</button>
           </div>
         </nav>
       )}

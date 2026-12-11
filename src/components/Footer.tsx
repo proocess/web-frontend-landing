@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/isologotipo-coral.svg'
+import logo from '../assets/isologotipo-cream.svg'
 import { LOGIN_URL, profiles, solutions } from '../data/catalog'
 
 const title = 'text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-cream/50'

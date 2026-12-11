@@ -1,90 +1,38 @@
-import { useCallback, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
-import CaptureExample from '../components/CaptureExample'
-import ContactCapture from '../components/home/ContactCapture'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import CountUp from '../components/home/CountUp'
 import Diagnostic from '../components/home/Diagnostic'
+import Hero from '../components/home/Hero'
 import LogoBand from '../components/home/LogoBand'
-import { SolutionList, StatusBadge } from '../components/ui'
+import ProcessSteps from '../components/home/ProcessSteps'
+import { SolutionList } from '../components/ui'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { profiles } from '../data/catalog'
-
-function ProcessMapExample() {
-  const areas = [
-    { name: 'Ventas', processes: ['Presupuestos', 'Alta de clientes'] },
-    { name: 'Operaciones', processes: ['Producción', 'Control de calidad'], pending: 'Entregas' },
-    { name: 'Administración', processes: ['Facturación', 'Pago a proveedores'] },
-  ]
-  return (
-    <figure className="m-0 rounded-xl border border-ink/10 bg-cream-light p-6 shadow-lg">
-      <figcaption className="mb-4 flex justify-between text-[0.8125rem] text-ink/60">
-        <span>Mapa de procesos</span>
-        <span>Ejemplo ilustrativo</span>
-      </figcaption>
-      <div className="grid gap-4">
-        {areas.map((a) => (
-          <div key={a.name}>
-            <b className="mb-1.5 block text-[0.8125rem]">{a.name}</b>
-            <div className="flex flex-wrap gap-1.5">
-              {a.processes.map((p) => (
-                <span key={p} className="rounded-sm border border-ink/10 bg-cream px-2.5 py-1 text-[0.8125rem]">{p}</span>
-              ))}
-              {a.pending && (
-                <span className="rounded-sm border border-dashed border-ink/25 px-2.5 py-1 text-[0.8125rem] text-ink/60">{a.pending} · pendiente</span>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </figure>
-  )
-}
-
-function ImproveExample() {
-  return (
-    <figure className="m-0 rounded-xl border border-ink/10 bg-cream-light p-6 opacity-60">
-      <figcaption className="mb-4 flex justify-between text-[0.8125rem] text-ink/60">
-        <span>Ejecución y métricas</span>
-        <span>Próximamente</span>
-      </figcaption>
-      <div className="flex flex-wrap gap-1.5">
-        {['Tareas por rol', 'Tiempos por proceso', 'Mejoras propuestas'].map((t) => (
-          <span key={t} className="rounded-sm border border-dashed border-ink/25 px-2.5 py-1 text-[0.8125rem] text-ink/60">{t}</span>
-        ))}
-      </div>
-    </figure>
-  )
-}
-
-const steps = [
-  {
-    tag: '01 · Mapear',
-    title: 'Primero, el mapa completo.',
-    body: 'Arrancamos por tu equipo: quién está, de qué se ocupa cada persona y qué procesos sostienen la empresa.',
-    points: ['Personas, roles y áreas', 'Mapa de procesos de la empresa', 'Responsable de cada proceso'],
-    visual: <ProcessMapExample />,
-  },
-  {
-    tag: '02 · Documentar',
-    title: 'Cada responsable cuenta lo suyo.',
-    body: 'Una IA entrevista a cada persona a su ritmo, pregunta lo que falta y deja el manual escrito.',
-    points: ['Manual de cada proceso, editable', 'Diagramas con los roles como carriles', 'Sin saber de BPMN'],
-    visual: <CaptureExample />,
-  },
-  {
-    tag: '03 · Mejorar',
-    title: 'Después, que se cumpla y mejore.',
-    body: 'Que cada persona sepa qué hacer en el día a día y que puedas ver cómo se trabaja de verdad.',
-    status: 'En desarrollo',
-    visual: <ImproveExample />,
-  },
-]
+import { OPEN_DIAGNOSTIC, type DiagnosticState } from '../lib/diagnostic'
 
 export default function HomePage() {
   usePageTitle()
-  const [diagnostic, setDiagnostic] = useState({ open: false, email: '' })
   const [finalEmail, setFinalEmail] = useState('')
+  const location = useLocation()
+  const navigate = useNavigate()
+  // Si se llegó desde el nav de otra página, el diagnóstico arranca abierto.
+  const [diagnostic, setDiagnostic] = useState(() => ({
+    open: Boolean((location.state as DiagnosticState | null)?.openDiagnostic),
+    email: '',
+  }))
   const openDiagnostic = (email = '') => setDiagnostic({ open: true, email })
   const closeDiagnostic = useCallback(() => setDiagnostic((d) => ({ ...d, open: false })), [])
+
+  // Botón «Diagnóstico gratis» del nav.
+  useEffect(() => {
+    const open = () => setDiagnostic({ open: true, email: '' })
+    window.addEventListener(OPEN_DIAGNOSTIC, open)
+    return () => window.removeEventListener(OPEN_DIAGNOSTIC, open)
+  }, [])
+  useEffect(() => {
+    // Limpia el estado para que recargar o volver no lo reabra.
+    if ((location.state as DiagnosticState | null)?.openDiagnostic) navigate(location.pathname, { replace: true, state: null })
+  }, [location, navigate])
 
   const onFinalSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -94,17 +42,7 @@ export default function HomePage() {
   return (
     <div className="bg-cream text-ink">
       {/* 1 · Hero */}
-      <section className="pb-14 pt-32 text-center md:pt-40">
-        <div className="container">
-          <h1 className="heading-page mx-auto max-w-[17ch]">
-            Cuando los procesos están claros, <em>el trabajo fluye.</em>
-          </h1>
-          <p className="lead mx-auto mt-6 max-w-[52ch]">
-            Proocess ayuda a las empresas que crecen a ordenar cómo trabajan: quién hace qué, cómo y con qué criterio.
-          </p>
-          <ContactCapture />
-        </div>
-      </section>
+      <Hero />
 
       {/* 2 · Incubadoras */}
       <LogoBand />
@@ -112,7 +50,7 @@ export default function HomePage() {
       {/* 3 · Dato */}
       <section className="bg-ink py-20 text-cream md:py-24">
         <div className="container grid items-end gap-10 md:grid-cols-[auto_1fr] md:gap-16">
-          <p className="font-display text-[clamp(5rem,12vw,9rem)] font-medium leading-[0.85] tracking-[-0.04em] text-coral">12 %</p>
+          <p className="font-display text-[clamp(5rem,12vw,9rem)] font-medium leading-[0.85] tracking-[-0.04em] text-coral"><CountUp to={12} suffix=" %" /></p>
           <div>
             <p className="max-w-[24ch] font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.15] tracking-[-0.02em]">
               de los empleados cree que su empresa hace un gran trabajo al incorporar personas nuevas.
@@ -127,25 +65,8 @@ export default function HomePage() {
         <div className="container">
           <span className="label">Gestión de procesos</span>
           <h2 className="heading-section mt-3 max-w-[22ch]">Ordenamos cómo trabaja tu empresa, <em>proceso por proceso.</em></h2>
-          <div className="mt-10">
-            {steps.map((s) => (
-              <div key={s.tag} className="grid items-center gap-8 border-t border-ink/10 py-12 lg:grid-cols-2 lg:gap-14">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.08em] text-coral">{s.tag}</span>
-                  <h3 className="mb-3.5 mt-2.5 font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-[1.12] tracking-[-0.02em]">{s.title}</h3>
-                  <p className="max-w-[52ch] text-ink/70">{s.body}</p>
-                  {s.points && (
-                    <ul className="mt-4 grid gap-2">
-                      {s.points.map((p) => <li key={p}>✓ {p}</li>)}
-                    </ul>
-                  )}
-                  {s.status && <div className="mt-4"><StatusBadge available={false}>{s.status}</StatusBadge></div>}
-                </div>
-                {s.visual}
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-ink/10 bg-cream-light p-6">
+          <ProcessSteps />
+          <div className="mt-10 flex flex-wrap items-center gap-4 rounded-xl border border-ink/10 bg-cream-light p-6">
             <span className="font-display text-xl font-medium">¿Por dónde empezaría tu empresa?</span>
             <button type="button" className="btn btn-primary" onClick={() => openDiagnostic()}>Diagnóstico gratis</button>
           </div>

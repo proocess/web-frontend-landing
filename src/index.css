@@ -272,3 +272,7 @@
 @media (prefers-reduced-motion: reduce) {
   .logo-band-track { animation: none; }
 }
+
+/* Qué hacemos: el paso que acompaña al diagrama queda resaltado */
+.steps-animated .process-step { opacity: 0.35; transition: opacity 0.35s ease; }
+.steps-animated .process-step.is-active { opacity: 1; }
