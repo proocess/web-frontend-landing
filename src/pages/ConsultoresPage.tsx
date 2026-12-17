@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import Diagnostic from '../components/home/Diagnostic'
 import { CLIENT_OPTION } from '../lib/diagnostic'
+import logoCream from '../assets/isologotipo-cream.svg'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { DEMO_LINK } from '../data/catalog'
 
@@ -29,10 +30,10 @@ const comparison = [
 ]
 
 const audiences = [
-  { title: 'Consultoras de procesos', body: 'Diagnósticos y planes de mejora sin semanas de relevamiento.' },
-  { title: 'Software factories', body: 'Requerimientos que salen de cómo trabaja el cliente, no de una sola reunión.' },
-  { title: 'Implementadores de ERP', body: 'Llegás a la parametrización sabiendo quién hace qué.' },
-  { title: 'Certificaciones ISO', body: 'Los procesos documentados que la norma pide, desde la primera visita.' },
+  { title: 'Diagnóstico y mejora de procesos', body: 'Diagnósticos y planes de mejora sin semanas de relevamiento.' },
+  { title: 'Desarrollo de software a medida', body: 'Requerimientos que salen de cómo trabaja el cliente, no de una sola reunión.' },
+  { title: 'Implementación de ERP', body: 'Llegás a la parametrización sabiendo quién hace qué.' },
+  { title: 'Certificación ISO', body: 'Los procesos documentados que la norma pide, desde la primera visita.' },
 ]
 
 // ── Mockups de cada paso ────────────────────────────────────────────────────
@@ -122,13 +123,13 @@ function DeliveryMock() {
 
 const steps = [
   {
-    title: 'Cargás a tu cliente.',
-    body: 'Creás la organización del cliente y hacés una entrevista de mapeo con el dueño o el responsable: quiénes son, de qué se ocupa cada uno y qué queda afuera.',
+    title: 'Cargás lo esencial. Proocess se encarga del resto.',
+    body: 'Cargás la información básica de tu cliente y Proocess arranca con una entrevista de mapeo al dueño o al responsable: quiénes son, de qué se ocupa cada uno y qué queda afuera.',
     visual: <ClientMock />,
   },
   {
-    title: 'Invitás a su equipo.',
-    body: 'Cada persona recibe su entrevista con Proocess y la hace a su ritmo, desde la compu, sin coordinar agendas con vos.',
+    title: 'Su equipo cuenta cómo trabaja.',
+    body: 'Cada persona hace su entrevista con Proocess a su ritmo, desde la compu. Vos no coordinás agendas ni tenés que estar en cada charla.',
     visual: <InviteMock />,
   },
   {
@@ -200,10 +201,10 @@ export default function ConsultoresPage() {
           <span className="label !text-cream/60">Cómo acorta el discovery</span>
           <h2 className="heading-section mt-3 max-w-[24ch]">Vos hacés el análisis. <em>Proocess hace las entrevistas.</em></h2>
           <div className="mt-9 overflow-hidden rounded-lg border border-cream/10">
-            <div className="hidden grid-cols-[1fr_1.2fr_1.4fr] gap-6 bg-ink-soft px-6 py-3.5 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-cream/60 md:grid">
+            <div className="hidden grid-cols-[1fr_1.2fr_1.4fr] items-center gap-6 bg-ink-soft px-6 py-3.5 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-cream/60 md:grid">
               <span>Etapa</span>
               <span>Hoy</span>
-              <span className="text-coral">Con Proocess</span>
+              <span className="flex items-center"><img src={logoCream} alt="Con Proocess" className="h-9 w-auto" /></span>
             </div>
             {comparison.map((row) => (
               <div key={row.stage} className="grid gap-2 border-t border-cream/10 px-6 py-5 first:border-t-0 md:grid-cols-[1fr_1.2fr_1.4fr] md:gap-6 md:first:border-t">
@@ -244,7 +245,7 @@ export default function ConsultoresPage() {
       <section className="border-t border-ink/10 bg-cream-light py-20 md:py-24">
         <div className="container">
           <span className="label">Para quién</span>
-          <h2 className="heading-section mt-3">Para quien resuelve <em>el trabajo de otros.</em></h2>
+          <h2 className="heading-section mt-3 max-w-[26ch]">Cualquier proyecto que empieza por entender <em>cómo trabaja el cliente.</em></h2>
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {audiences.map((a) => (
               <div key={a.title} className="rounded-lg border border-ink/10 bg-cream p-6">
