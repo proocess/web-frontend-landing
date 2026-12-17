@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import logo from '../assets/isologotipo-cream.svg'
-import { LOGIN_URL, profiles, solutions } from '../data/catalog'
+import { LOGIN_URL, profilePath, profiles, solutions } from '../data/catalog'
 
 const title = 'text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-cream/50'
 const item = 'text-sm text-cream/70 no-underline transition-colors hover:text-cream'
@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="flex flex-col gap-3">
             <span className={title}>Para quién</span>
             {profiles.map((p) => (
-              <Link key={p.id} to={`/para-quien/${p.id}`} className={item}>{p.name}</Link>
+              <Link key={p.id} to={profilePath(p)} className={item}>{p.name}</Link>
             ))}
           </div>
           <div className="flex flex-col gap-3">

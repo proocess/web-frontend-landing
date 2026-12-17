@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import { SOLUTIONS_LINK } from './data/catalog'
+import ConsultoresPage from './pages/ConsultoresPage'
 import EmpresaPage from './pages/EmpresaPage'
 import HomePage from './pages/HomePage'
 import ProfilePage from './pages/ProfilePage'
@@ -37,12 +38,13 @@ export default function App() {
         <Route path="/soluciones" element={<Navigate to={SOLUTIONS_LINK} replace />} />
         <Route path="/soluciones/:id" element={<SolutionPage />} />
         <Route path="/para-quien" element={<Navigate to="/para-quien/empresas" replace />} />
+        <Route path="/para-quien/implementadores" element={<Navigate to="/para-consultores" replace />} />
         <Route path="/para-quien/:id" element={<ProfilePage />} />
+        <Route path="/para-consultores" element={<ConsultoresPage />} />
         <Route path="/empresa" element={<EmpresaPage />} />
 
         {/* URLs anteriores */}
         <Route path="/para-pymes" element={<Navigate to="/para-quien/empresas" replace />} />
-        <Route path="/para-consultores" element={<Navigate to="/para-quien/implementadores" replace />} />
         <Route path="/sobre-nosotros" element={<Navigate to="/empresa" replace />} />
         <Route path="/faq" element={<Navigate to="/soluciones/capture" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
