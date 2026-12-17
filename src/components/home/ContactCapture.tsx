@@ -10,6 +10,7 @@ type Props = {
 // Campo de mail del hero oscuro: deja el contacto y listo, sin cuestionario.
 export default function ContactCapture({ onEngage, onSent }: Props) {
   const [email, setEmail] = useState('')
+  const [website, setWebsite] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
   async function onSubmit(e: FormEvent) {
@@ -17,7 +18,7 @@ export default function ContactCapture({ onEngage, onSent }: Props) {
     if (status === 'sending') return
     setStatus('sending')
     try {
-      await sendLead({ source: 'Inicio', email })
+      await sendLead({ source: 'Inicio', email, website })
       setStatus('sent')
       onSent?.()
     } catch {
@@ -53,6 +54,17 @@ export default function ContactCapture({ onEngage, onSent }: Props) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-cream outline-none placeholder:text-cream/45 sm:py-0"
+        />
+        {/* Campo trampa para bots: no se ve ni se puede enfocar. */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          className="absolute -left-[9999px] h-px w-px opacity-0"
         />
         <button type="submit" disabled={status === 'sending'} className="btn btn-primary disabled:opacity-70">
           {status === 'sending' ? 'Enviando…' : 'Quiero que me contacten'}
