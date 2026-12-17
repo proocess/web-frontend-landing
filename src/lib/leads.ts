@@ -1,6 +1,7 @@
 // Los contactos van a svc-users-python (POST /api/v1/leads), que le avisa al equipo por SMTP2GO.
-// La URL base del servicio se fija en el build con VITE_LEADS_API_URL, por ejemplo https://users.proocess.com
-const LEADS_API_URL = (import.meta.env.VITE_LEADS_API_URL ?? '').replace(/\/+$/, '')
+// Usa la misma variable que ya apunta a ese servicio en Coolify, fijada en el build.
+// Ejemplo: VITE_AUTH_BASE_URL=https://users.proocess.com/api/v1
+const AUTH_BASE_URL = (import.meta.env.VITE_AUTH_BASE_URL ?? '').replace(/\/+$/, '')
 
 export type Lead = {
   source: 'Inicio' | 'Diagnóstico'
@@ -16,9 +17,9 @@ export type Lead = {
 
 // Avisa a Proocess de un contacto nuevo. A quien completa no le llega ningún mail.
 export async function sendLead(lead: Lead) {
-  if (!LEADS_API_URL) throw new Error('Falta VITE_LEADS_API_URL')
+  if (!AUTH_BASE_URL) throw new Error('Falta VITE_AUTH_BASE_URL')
 
-  const response = await fetch(`${LEADS_API_URL}/api/v1/leads`, {
+  const response = await fetch(`${AUTH_BASE_URL}/leads`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
