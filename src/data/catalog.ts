@@ -18,6 +18,8 @@ export type Profile = {
   summary: string
   title: [string, string]
   lead: string
+  // Página propia, si el perfil no usa la genérica de /para-quien/:id.
+  path?: string
 }
 
 export const solutions: Solution[] = [
@@ -57,8 +59,11 @@ export const profiles: Profile[] = [
     summary: 'Entendé cómo trabaja tu cliente antes de presupuestar.',
     title: ['Entendé cómo trabaja tu cliente', 'antes de presupuestar.'],
     lead: 'Para software factories y consultoras. La IA hace las entrevistas, y vos arrancás el proyecto con los procesos del cliente ya escritos.',
+    path: '/para-consultores',
   },
 ]
+
+export const profilePath = (p: Profile) => p.path ?? `/para-quien/${p.id}`
 
 export const DEMO_LINK = '/#diagnostico'
 export const SOLUTIONS_LINK = '/#soluciones'

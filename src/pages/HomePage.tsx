@@ -7,7 +7,7 @@ import LogoBand from '../components/home/LogoBand'
 import ProcessSteps from '../components/home/ProcessSteps'
 import { SolutionList } from '../components/ui'
 import { usePageTitle } from '../hooks/usePageTitle'
-import { profiles } from '../data/catalog'
+import { profilePath, profiles } from '../data/catalog'
 import { OPEN_DIAGNOSTIC, type DiagnosticState } from '../lib/diagnostic'
 
 export default function HomePage() {
@@ -91,7 +91,7 @@ export default function HomePage() {
             {profiles.map((p) => (
               <Link
                 key={p.id}
-                to={`/para-quien/${p.id}`}
+                to={profilePath(p)}
                 className="rounded-lg border border-ink/10 bg-cream-light p-6 text-ink no-underline transition-shadow hover:shadow-md"
               >
                 <h3 className="mb-2 font-display text-xl font-medium">{p.name}</h3>

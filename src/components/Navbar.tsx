@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/isologotipo-coral.svg'
 import logoCream from '../assets/isologotipo-cream.svg'
 import { requestDiagnostic, type DiagnosticState } from '../lib/diagnostic'
-import { LOGIN_URL, SOLUTIONS_LINK, profiles, solutions } from '../data/catalog'
+import { LOGIN_URL, SOLUTIONS_LINK, profilePath, profiles, solutions } from '../data/catalog'
 import { Lockup, StatusBadge } from './ui'
 
 type Menu = 'soluciones' | 'perfiles' | null
@@ -136,7 +136,7 @@ export default function Navbar() {
             type="button"
             aria-expanded={menu === 'perfiles'}
             onClick={() => toggle('perfiles')}
-            className={taskClass(menu === 'perfiles' || pathname.startsWith('/para-quien'), dark)}
+            className={taskClass(menu === 'perfiles' || pathname.startsWith('/para-quien') || pathname === '/para-consultores', dark)}
           >
             Para quién <Caret open={menu === 'perfiles'} />
           </button>
@@ -184,7 +184,7 @@ export default function Navbar() {
         <div className="hidden lg:block">
           <Sheet title={<>Para quien lo vive <em>y para quien lo resuelve.</em></>}>
             {profiles.map((p) => (
-              <Link key={p.id} to={`/para-quien/${p.id}`} className={sheetItem}>
+              <Link key={p.id} to={profilePath(p)} className={sheetItem}>
                 <span className="font-display text-lg font-medium leading-tight">{p.name}</span>
                 <span className="mt-3 block text-[0.9375rem] leading-snug text-ink/70">{p.summary}</span>
               </Link>
@@ -208,7 +208,7 @@ export default function Navbar() {
             ))}
             <div className={mobileTitle}>Para quién</div>
             {profiles.map((p) => (
-              <Link key={p.id} to={`/para-quien/${p.id}`} className={mobileItem}>{p.name}</Link>
+              <Link key={p.id} to={profilePath(p)} className={mobileItem}>{p.name}</Link>
             ))}
             <div className="my-3 border-t border-ink/10" />
             <Link to="/empresa" className={mobileItem}>Empresa</Link>

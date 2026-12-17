@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { CLIENT_OPTION } from '../../lib/diagnostic'
 import { sendLead } from '../../lib/leads'
 
 type Option = { label: string; hint?: string }
@@ -15,7 +16,7 @@ const steps: Step[] = [
     title: '¿Para qué empresa es?',
     options: [
       { label: 'Mi empresa', hint: 'Trabajo en ella o soy dueño' },
-      { label: 'La empresa de un cliente', hint: 'Soy consultor, implementador o software factory' },
+      { label: CLIENT_OPTION, hint: 'Soy consultor, implementador o software factory' },
     ],
   },
   {
@@ -66,7 +67,7 @@ const steps: Step[] = [
 ]
 
 type Contact = { nombre: string; email: string; empresa: string; whatsapp: string }
-type Answers = Record<string, string | string[]>
+export type Answers = Record<string, string | string[]>
 
 const optionClass = (selected: boolean) =>
   [
@@ -93,10 +94,11 @@ function summary(contact: Contact, answers: Answers, perfil: Record<string, stri
 }
 
 // Se monta al abrirse, así cada apertura arranca de cero con el mail que haya escrito en la página.
-export default function Diagnostic({ initialEmail, onClose }: { initialEmail: string; onClose: () => void }) {
+// initialAnswers deja respuestas ya elegidas, por ejemplo «La empresa de un cliente» desde la página para consultores.
+export default function Diagnostic({ initialEmail, initialAnswers = {}, onClose }: { initialEmail: string; initialAnswers?: Answers; onClose: () => void }) {
   const [index, setIndex] = useState(0)
   const [contact, setContact] = useState<Contact>({ nombre: '', email: initialEmail, empresa: '', whatsapp: '' })
-  const [answers, setAnswers] = useState<Answers>({})
+  const [answers, setAnswers] = useState<Answers>(initialAnswers)
   const [perfil, setPerfil] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const dialogRef = useRef<HTMLDivElement>(null)
