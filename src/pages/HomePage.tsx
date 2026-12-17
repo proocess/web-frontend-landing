@@ -47,15 +47,32 @@ export default function HomePage() {
       {/* 2 · Incubadoras */}
       <LogoBand />
 
-      {/* 3 · Dato */}
-      <section className="bg-ink py-20 text-cream md:py-24">
-        <div className="container grid items-end gap-10 md:grid-cols-[auto_1fr] md:gap-16">
-          <p className="font-display text-[clamp(5rem,12vw,9rem)] font-medium leading-[0.85] tracking-[-0.04em] text-coral"><CountUp to={12} suffix=" %" /></p>
-          <div>
-            <p className="max-w-[24ch] font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.15] tracking-[-0.02em]">
-              de los empleados cree que su empresa hace un gran trabajo al incorporar personas nuevas.
+      {/* 3 · Datos: uno arriba a la izquierda, el otro abajo a la derecha */}
+      <section className="bg-ink py-20 text-cream md:py-28">
+        <div className="container flex flex-col gap-16 md:gap-8">
+          <div className="grid items-end gap-6 md:w-[62%] md:grid-cols-[auto_1fr] md:gap-10">
+            <p className="font-display font-medium leading-[0.85] tracking-[-0.04em] text-coral">
+              <span className="mb-3 block text-base font-normal tracking-normal text-cream/70">Solo el</span>
+              <CountUp to={9} suffix=" %" className="text-[clamp(4.5rem,10vw,8rem)]" />
             </p>
-            <p className="mt-5 text-xs text-cream/60">Fuente: Gallup, Creating an Exceptional Onboarding Journey for Your New Employees, 2019.</p>
+            <div>
+              <p className="max-w-[24ch] font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.15] tracking-[-0.02em]">
+                de las empresas se siente muy preparada para conservar lo que sabe su gente.
+              </p>
+              <p className="mt-4 text-xs text-cream/60">Fuente: Deloitte, Global Human Capital Trends, 2020.</p>
+            </div>
+          </div>
+          <div className="grid items-end gap-6 md:ml-auto md:w-[62%] md:grid-cols-[auto_1fr] md:gap-10">
+            <p className="font-display font-medium leading-[0.85] tracking-[-0.04em] text-coral">
+              <span className="mb-3 block text-base font-normal tracking-normal text-cream/70">Solo el</span>
+              <CountUp to={47} suffix=" %" className="text-[clamp(4.5rem,10vw,8rem)]" />
+            </p>
+            <div>
+              <p className="max-w-[24ch] font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.15] tracking-[-0.02em]">
+                de los empleados sabe con claridad qué se espera de su trabajo.
+              </p>
+              <p className="mt-4 text-xs text-cream/60">Fuente: Gallup, encuesta a 17.660 empleados en EE. UU., 2025.</p>
+            </div>
           </div>
         </div>
       </section>

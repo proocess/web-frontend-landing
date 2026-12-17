@@ -38,10 +38,6 @@ export default function CountUp({ to, suffix = '', className }: { to: number; su
     })
   }, { scope: ref })
 
-  return () => { el.textContent = `${to}${suffix}` }
-    })
-  }, { scope: ref })
-
   return (
     <span ref={ref} className={className} aria-label={`${to}${suffix}`}>
       {to}{suffix}
