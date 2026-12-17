@@ -13,6 +13,10 @@ RUN npm install
 # Copy all files
 COPY . .
 
+# URL de svc-users-python para los contactos (Vite la fija en el build)
+ARG VITE_LEADS_API_URL
+ENV VITE_LEADS_API_URL=$VITE_LEADS_API_URL
+
 # Build the app
 RUN npm run build
 
